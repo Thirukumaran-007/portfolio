@@ -1,5 +1,8 @@
 import type { PortfolioData, ProjectCategory } from '../types/portfolio';
 
+const withBase = (assetPath: string) =>
+  `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'All Work',
   'Mobile & IoT',
@@ -14,7 +17,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     location: 'Trichy, Tamil Nadu',
     phone: '+91 9345013394',
     email: 'thirukumaranps7654@gmail.com',
-    resumeUrl: '/assets/aistudio/Thirukumaran_PS_Resume_62df24e9.pdf',
+    resumeUrl: withBase('assets/aistudio/Thirukumaran_PS_Resume_62df24e9.pdf'),
     heroHeadline: 'Hi, I’m Thirukumaran. I build apps, systems & IoT tools.',
     heroLead:
       'Information Technology student focused on full-stack development, mobile apps, database design, and core data structures—turning real problems into working prototypes and hackathon builds.',
@@ -23,7 +26,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
       'I am pursuing a B.Tech in Information Technology at M. Kumarasamy College of Engineering (Expected May 2028). Most of my work starts with a practical bottleneck—whether tracking climatic risks from hardware sensors, removing timetable clashes in SQL, or making undo/redo history feel instant in C.',
     aboutParagraphTwo:
       'I enjoy hackathons, debugging, and working across both software logic and user interfaces. Outside classes, I take on community and mentoring roles to learn alongside peers and help others build their first apps.',
-    heroImage: '/assets/aistudio/WhatsApp_Image_2026-12-26_at_10.56.43_AM_10cbcea0.jpeg',
+    heroImage: withBase('assets/aistudio/WhatsApp_Image_2026-12-26_at_10.56.43_AM_10cbcea0.jpeg'),
     availability: 'Open to software engineering internships & hackathon teams',
     socialLinks: [
       { label: 'GitHub', href: 'https://github.com/Thirukumaran-007' },
