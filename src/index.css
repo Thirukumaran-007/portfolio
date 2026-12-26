@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --desk-bg: #040508;
+  --desk-card: #0B0D14;
+  --desk-well: #111521;
+  --desk-ink: #F8FAFC;
+  --desk-muted: #9AA3B5;
+  --desk-line: rgba(255, 255, 255, 0.11);
+  --accent: #F59E0B;
+  --accent-ink: #050608;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-crimson: #E11D48;
+  --accent-blaze: #FF6B00;
+}
+
+[data-accent="orange"] {
+  --accent: #F59E0B;
+  --accent-ink: #050608;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+}
+
+[data-accent="pine"] {
+  --accent: #E11D48;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(225, 29, 72, 0.18);
+}
+
+[data-accent="inkblue"] {
+  --accent: #3B82F6;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--desk-bg);
+    color: var(--desk-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--desk-bg);
+    color: var(--desk-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smoked obsidian glass surface */
+.cinema-glass {
+  background: linear-gradient(180deg, rgba(19, 23, 36, 0.86) 0%, rgba(9, 11, 18, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle cinematic metallic sheen on text */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.mass-title-gradient {
+  background: linear-gradient(
+    105deg,
+    #FFFFFF 0%,
+    #FDE68A 28%,
+    #F59E0B 48%,
+    #FB7185 68%,
+    #FFFFFF 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 6.5s linear infinite;
+}
+
+/* Sweeping diagonal light beam for Mass Intro Stage */
+@keyframes beam-drift {
+  0% {
+    transform: translate3d(-18%, 0, 0) rotate(-18deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(18%, 0, 0) rotate(-14deg);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(-18%, 0, 0) rotate(-18deg);
+    opacity: 0.25;
+  }
+}
+
+.intro-beam {
+  animation: beam-drift 8.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes beam-drift-right {
+  0% {
+    transform: translate3d(18%, 0, 0) rotate(18deg);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-16%, 0, 0) rotate(12deg);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(18%, 0, 0) rotate(18deg);
+    opacity: 0.22;
+  }
+}
+
+.intro-beam-right {
+  animation: beam-drift-right 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ember-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--ember-x, 18px), -110vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.intro-ember {
+  animation: ember-float var(--ember-dur, 7s) linear var(--ember-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes glare-sweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  }
+  55%, 100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+  }
+}
+
+.mass-btn-glare::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48),
+    transparent
+  );
+  animation: glare-sweep 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes photo-sheen {
+  0% {
+    transform: translate3d(-150%, -10%, 0) rotate(22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  65%, 100% {
+    transform: translate3d(220%, 10%, 0) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.mass-photo-sheen {
+  animation: photo-sheen 4.8s ease-in-out 1.1s infinite;
+  will-change: transform, opacity;
+}
+
+::selection {
+  background-color: #F59E0B;
+  color: #050608;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mass-title-gradient,
+  .intro-beam,
+  .intro-beam-right,
+  .intro-ember,
+  .mass-btn-glare::after,
+  .mass-photo-sheen {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
